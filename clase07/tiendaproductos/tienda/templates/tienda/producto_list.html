@@ -1,0 +1,18 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}
+    <title>Tienda de Productos - productos</title>
+{% endblock title %}
+
+{% block content %}
+<h1>Lista de productos</h1>
+    {% if producto_list %}
+        <ul>
+            {% for producto in producto_list %}
+                <li><a href="{{producto.id}}">{{producto.nombre}}</a> - ({{producto.id}})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay productos registrados.</p>
+    {% endif %}
+{% endblock content %}

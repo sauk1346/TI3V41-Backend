@@ -1,0 +1,18 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}
+    <title>Tienda de Productos - clientes</title>
+{% endblock title %}
+
+{% block content %}
+<h1>Lista de clientes</h1>
+	{% if cliente_list %}
+		 <ul>
+			{% for cliente in cliente_list %}
+				<li><a href="{{cliente.id}}">{{cliente.nombre}} {{cliente.apellido}}</a> - ({{cliente.id}})</li>
+			{% endfor %}
+		 </ul>
+	{% else %}
+		 <p>No hay clientes registrados.</p>
+	{% endif %}
+{% endblock content %}

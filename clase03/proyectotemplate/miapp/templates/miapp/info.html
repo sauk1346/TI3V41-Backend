@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Información del usuario - {{ annio }}</h1>
+    <p>Fecha: {{ fecha }}</p>
+    <h2>Datos Personales</h2>
+    <p>Nombre: {{ usuario.nombre }} </p>
+    <p>Apellido: {{ usuario.apellido }} </p>
+    <p>Edad: {{ usuario.edad}} </p>
+    <h2>Hobbies: tiene {{ usuario.hobbies|length }} </h2>
+    {% if usuario.hobbies %}
+        <ul>
+            {% for hobbie in usuario.hobbies %}
+                <li>{{ hobbie }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>{{ usuario.nombre }} no tiene hobbies</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{% endblock %}
+
+{% block content %}
+<div class="row text-center my-5 ">
+  <div class="col-sm-9 shadow-lg rounded mb-5">
+      <h2 class="bg-primary bg-gradient text-white p-5 text-center rounded ">Formulario de Contacto</h2>
+      <form action="" method="post" class="col-12 bg-light bg-gradient">
+          {% csrf_token %}
+          {%for campo in form %}
+            {% if campo.field.widget.input_type == "checkbox" %}
+              <div class="mb-3 form-check">
+                <input type="checkbox" class="form-check-input" id="check_cc" name="{{campo.name}}">
+                <label class="form-check-label" for="check_cc">CC a Mi</label>
+              </div>           
+            {% else %}
+              <div class="mb-3">
+                <label for="" class="form-label">{{campo.label}}</label>
+                <input type="{{ campo.field.widget.input_type}}"
+                  class="form-control" 
+                  name="{{campo.name}}"
+                  aria-describedby="{{campo.name}}Help"
+                  placeholder="Ingrese {{campo.label}}"
+                  value =""/>                  
+              </div>
+              <div class ="col-12 help-text">{{campo.errors}}</div>
+
+            {% endif %}
+          {% endfor %}
+          <button type="submit" class="btn btn-primary my-5">Submit</button>
+      </form>
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li {% if message.tags %} class="{{ message.tags }}" {% endif %}>
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+ </div>
+</div>
+
+{% endblock %}

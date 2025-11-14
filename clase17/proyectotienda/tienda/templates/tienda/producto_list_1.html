@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+ 
+{% block title %}<title>Tienda de Productos - Productos</title>{% endblock %}
+ 
+{% block content %}
+<!-- Projects Section-->
+{% load static %}
+<section class="py-5">
+  <div class="container px-1 mb-5">
+      <div class="text-center mb-5">
+          <h1 class="display-5 fw-bolder mb-0"><span class="text-gradient d-inline">Proyectos</span></h1>
+      </div>
+      <div class="row gx-5 justify-content-center">
+          <div class="col-lg-4">
+              <div class="team-member align-items-center">
+                  <img class="mx-auto rounded-circle" src="{% static 'tienda/images/1.jpg' %}" alt="..." width="400" />
+                  <h4>Relojes Digitales CO</h4>
+                  <h5>Reloj Inteligente</h5>
+                  <p class="text-muted">Rodrigo Amigo</p>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Parveen Anand Twitter Profile"><i class="fab fa-twitter"></i></a>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Parveen Anand Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Parveen Anand LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+          </div>
+          <div class="col-lg-4">
+              <div class="team-member align-items-center">
+                  <img class="mx-auto rounded-circle" src="{% static 'tienda/images/2.jpg' %}" alt="..." width="400" />
+                  <h4>Nike</h4>
+                  <h5>Zapatillas Running</h5>
+                  <p class="text-muted">Karen Rojas</p>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Diana Petersen Twitter Profile"><i class="fab fa-twitter"></i></a>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Diana Petersen Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Diana Petersen LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+          </div>
+          <div class="col-lg-4">
+              <div class="team-member align-items-center">
+                  <img class="mx-auto rounded-circle" src="{% static 'tienda/images/3.jpg' %}" alt="..." width="400" />
+                  <h4>Tesla</h4>
+                  <h5>Vehículos Eléctricos</h5>
+                  <p class="text-muted">Maggy Raynals</p>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Larry Parker Twitter Profile"><i class="fab fa-twitter"></i></a>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Larry Parker Facebook Profile"><i class="fab fa-facebook-f"></i></a>
+                  <a class="btn btn-dark btn-social mx-2" href="#!" aria-label="Larry Parker LinkedIn Profile"><i class="fab fa-linkedin-in"></i></a>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,18 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}
+    <title>Tienda de Productos - categorias</title>
+{% endblock title %}
+
+{% block content %}
+<h1>Lista de categorias</h1>
+    {% if categoria_list %}
+        <ul>
+            {% for categoria in categoria_list %}
+                <li><a href="{{categoria.get_absolute_url}}">{{categoria.nombre}}</a> - ({{categoria.id}})</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No hay categorias registradas.</p>
+    {% endif %}
+{% endblock content %}

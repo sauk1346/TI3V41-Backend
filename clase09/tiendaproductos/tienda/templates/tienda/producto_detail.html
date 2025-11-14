@@ -1,0 +1,41 @@
+{% extends "tienda/base.html" %}
+ 
+{% block title %}{% endblock title %}
+ 
+{% block content %}
+<h1>Producto: {{producto.nombre}}</h1>
+<hr />
+ 
+<div class="card mb-3" style="max-width: 540px;">
+  <div class="row g-0">
+    <div class="col-md-8">
+      {% if producto.imagen %}
+        <img src="{{producto.imagen.url}}" class="card-img-top"  
+			alt="..." />
+      {% else %}
+        <img src="https://unsplash.it/600/450/?random" class="card-img-top" alt="...">  
+      {% endif %}  
+    </div>
+    <div class="col-md-4">
+      <div class="card-body">
+        <h5 class="card-title">{{producto.nombre}}</h5>
+        <p class="card-text">
+          <p><strong>Id: </strong>{{producto.id}}</p>
+          <p><strong>Stock: </strong>{{producto.stock}}</p>
+          <p><strong>Precio: </strong>${{producto.precio}}</p>
+        </p>
+        <div class="mb-2">
+          <a href="" class="btn btn-warning btn-sm col-md-12">
+            <i class="bi bi-pencil-square"></i> Actualizar
+          </a>
+        </div>
+        <div class="mb-2">
+          <a href="" class="btn btn-danger btn-sm col-md-12">
+            <i class="bi bi-trash"></i> Borrar</a>
+        </div>
+        <p class="card-text"><small class="text-muted">Categoría: {{producto.categoria}}</small></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}

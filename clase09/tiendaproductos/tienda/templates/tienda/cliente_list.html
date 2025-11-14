@@ -1,0 +1,14 @@
+{% extends "tienda/base.html" %}
+{% block title %}<title>Tienda de clientes - clientes</title>{% endblock title %}
+{% block content %}
+<h1>Lista de clientes</h1>
+	{% if  %}
+		 <ul>
+			{% for cliente in  %}
+				<li><a href=""></a></li>
+			{% endfor %}
+		 </ul>
+	{% else %}
+		 <p>No hay clientes registrados.</p>
+	{% endif %}
+     {% endblock content %} 

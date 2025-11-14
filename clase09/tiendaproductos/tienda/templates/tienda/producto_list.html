@@ -1,0 +1,52 @@
+{% extends "tienda/base.html" %}
+ 
+{% block title %}<title>Tienda de Productos - Productos</title>{% endblock %}
+ 
+{% block content %}
+<!-- Projects Section-->
+{% load static %}
+<section class="py-5">
+  <div class="container px-1 mb-5">
+      <div class="text-center mb-5">
+          <h1 class="display-5 fw-bolder mb-0">
+            <span class="text-gradient d-inline">
+                Lista de Productos
+            </span>
+        </h1>
+      </div>
+      <!-- Se verifica si hay productos en la lista. -->
+       {% if producto_list %}
+      <div class="row gx-5 justify-content-center">
+        {% for producto in producto_list %}
+        <div class="col-md-4">
+            <div class="card mb-2 shadow-lg" style="width: 18rem;">
+                {% if producto.imagen %}
+                    <img src="{{producto.imagen.url}}" class="card-img-top"  alt="..." />
+                {% else %}
+                    <img src="tienda/images/1.jpg" class="card-img-top"  alt="..." />
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <strong>{{producto.nombre}}</strong>({{producto.id}})
+                    </h5>
+                    <p class="card-text">
+                        <p><strong>Stock:</strong>{{producto.stock}} </p>
+                        <p><strong>Precio</strong>{{producto.precio}}</p>
+                    </p>
+                    <a href="{{producto.get_absolute_url}}" 
+                        class="btn btn-primary col-md-12">
+                        <i class="bi bi-eye"></i> Ver Detalle
+                    </a>
+                </div>
+            </div>
+            </div> 
+        {% endfor %}  
+      </div>
+      {% else %}
+      <div class="row gx-5 justify-content-center">
+        <p>No hay productos registrados.</p>
+      </div>  
+      {% endif %}
+  </div>
+</section>
+{% endblock content %}

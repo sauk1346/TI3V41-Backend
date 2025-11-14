@@ -1,0 +1,13 @@
+{% extends "tienda/base.html" %}
+
+{% block title %}
+    <title>Tienda de Productos - Detalle Productos</title>
+{% endblock title %}
+
+{% block content %}
+    <h1>Información de Producto</h1>
+    <p>Nombre: {{producto.nombre}}</p>
+    <p>Precio: {{producto.precio}}</p>
+    <p>Stock: {{producto.stock}}</p>
+    <p>Categoría: {{producto.categoria}}</p>
+{% endblock content %}

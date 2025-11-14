@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}
+  <title>Tienda de Productos - index</title>
+{% endblock title %}
+{% block content %}
+  <h1>Tienda de Productos - Tienda - Base</h1>
+  <p>Bienvenido a la <em><strong>Tiendita</strong></em>, la mejor tienda de productos del país.</p>
+  <h2>Contenido Dinámico</h2>
+  <p>El modelo posee los siguiente datos:</p>
+  <ul>
+    <li><strong>Clientes: {{ cant_clientes }}</strong></li>
+    <li><strong>Productos: {{ cant_productos }}</strong></li>
+    <li><strong>Categorías: {{ cant_categorias }}</strong></li>
+  </ul>
+{% endblock content %}

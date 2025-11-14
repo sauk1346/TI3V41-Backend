@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}
+  <title>DRF</title>
+{% endblock title %}
+{% block content %} 
+<div class="container-fluid p-2 bg-primary text-white text-center">     
+  <h1>Listado de Proyectos desde nuestra API</h1>
+</div>
+<div class="container mt-5">
+    {% if  proyectos %}
+    <table class="table">
+        <thead>
+            <tr>
+                <td>ID</td>
+                <td>Titulo</td>
+                <td>Descripción</td>
+                <td>Tecnología</td>
+                <td>Fecha Creación</td>
+            </tr>
+        </thead>
+        <tbody>
+            {% for p in proyectos %}
+                <tr>
+                    <td>{{p.id}}</td>
+                    <td>{{p.titulo}}</td>
+                    <td>{{p.descripcion}}</td>
+                    <td>{{p.tecnologia}}</td>
+                    <td>{{p.fecha_creacion}}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No se obtiene información del servicio.</p>
+    {% endif %}  
+</div>
+{% endblock content %}
